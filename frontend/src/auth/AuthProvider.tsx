@@ -1,3 +1,4 @@
+import { supabase } from "@/lib/supabaseClient";
 import type { Session, User } from "@supabase/supabase-js";
 import {
     createContext,
@@ -6,7 +7,6 @@ import {
     useState,
     type ReactNode,
 } from "react";
-import { supabase } from "../supabaseClient";
 
 type AuthContextValue = {
     session: Session | null;

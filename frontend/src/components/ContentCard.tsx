@@ -1,4 +1,5 @@
 import { useSimpleTimer } from "@/hooks/useSimpleTimer";
+import { supabase } from "@/lib/supabaseClient";
 import {
     ActionIcon,
     Box,
@@ -45,7 +46,29 @@ const ContentCard = (props: ContentCardProps) => {
         }
     }, [content, editor]);
 
-    const handleBookmark = () => {};
+    const handleBookmark = async () => {
+        // Get userData
+        const {
+            data: { user },
+        } = await supabase.auth.getUser();
+        if (user == null) {
+            console.error("Null User durring bookmark card?");
+            return;
+        }
+
+        // Insert card using userId
+        const { error } = await supabase.from("Cards").insert({
+            user_id: user.id,
+            type: "",
+            title: title,
+            content: content,
+            tags: "",
+        });
+        if (error) console.error(error);
+        else {
+            console.log("Saved card!");
+        }
+    };
 
     return (
         <Box>
