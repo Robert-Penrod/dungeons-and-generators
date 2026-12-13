@@ -45,6 +45,10 @@ const ContentCard = (props: ContentCardProps) => {
         }
     }, [content, editor]);
 
+    const handleBookmark = () => {
+        console.log("Bookmarking " + title);
+    };
+
     return (
         <Box>
             <Card
@@ -137,10 +141,12 @@ const ContentCard = (props: ContentCardProps) => {
                                 onClick={() => {
                                     if (!editor) return;
 
+                                    console.log("copy clicked??");
+
                                     const plainText = `${title}\n${editor.getText(
                                         {
                                             blockSeparator: "\n",
-                                        }
+                                        },
                                     )}`;
 
                                     const htmlText = `<strong>${title}</strong>\n\n${editor.getHTML()}`;
@@ -171,7 +177,12 @@ const ContentCard = (props: ContentCardProps) => {
                                     )}
                                 </Tooltip>
                             </ActionIcon>
-                            <ActionIcon color={buttonColor}>
+                            <ActionIcon
+                                onPointerDown={(e) => e.stopPropagation()}
+                                onMouseDown={(e) => e.stopPropagation()}
+                                onClick={handleBookmark}
+                                color={buttonColor}
+                            >
                                 <FaBookmark />
                             </ActionIcon>
                         </Group>

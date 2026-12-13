@@ -3,6 +3,12 @@
   publish = "dist"
   command = "npm --prefix ../backend install  && npm run build"
 
+[dev]
+  command = "npm --prefix frontend run dev"
+  targetPort = 5173
+  port = 8888
+  framework = "vite"
+
 [functions]
   # Point up from 'frontend' into 'backend/netlify/functions'
   directory = "../backend/netlify/functions"
