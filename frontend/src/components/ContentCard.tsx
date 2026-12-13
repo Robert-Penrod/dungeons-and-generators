@@ -45,9 +45,7 @@ const ContentCard = (props: ContentCardProps) => {
         }
     }, [content, editor]);
 
-    const handleBookmark = () => {
-        console.log("Bookmarking " + title);
-    };
+    const handleBookmark = () => {};
 
     return (
         <Box>
@@ -140,8 +138,6 @@ const ContentCard = (props: ContentCardProps) => {
                                 color={isCopied ? "green" : buttonColor}
                                 onClick={() => {
                                     if (!editor) return;
-
-                                    console.log("copy clicked??");
 
                                     const plainText = `${title}\n${editor.getText(
                                         {
