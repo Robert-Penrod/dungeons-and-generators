@@ -15,15 +15,15 @@ import { BubbleMenu, useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { useEffect } from "react";
 import { FaBookmark, FaClipboardCheck, FaCopy } from "react-icons/fa6";
-import { DynamicIcon } from "./DynamicIcon";
 
 interface ContentCardProps {
     title: string;
     content: string;
     iconString: string;
+    uuid: string;
 }
 const ContentCard = (props: ContentCardProps) => {
-    const { title, content, iconString } = props;
+    const { title, content, iconString, uuid } = props;
     const editor = useEditor({
         extensions: [StarterKit],
         content,
@@ -59,6 +59,7 @@ const ContentCard = (props: ContentCardProps) => {
         // Insert card using userId
         const { error } = await supabase.from("Cards").insert({
             user_id: user.id,
+            id: uuid,
             type: "",
             title: title,
             content: content,
@@ -66,7 +67,7 @@ const ContentCard = (props: ContentCardProps) => {
         });
         if (error) console.error(error);
         else {
-            console.log("Saved card!");
+            console.log(`Saved card!\nuuid: ${uuid}`);
         }
     };
 
@@ -90,11 +91,11 @@ const ContentCard = (props: ContentCardProps) => {
                 <Box>
                     <Card.Section mb='-5px'>
                         <Group>
-                            <DynamicIcon
+                            {/* <DynamicIcon
                                 name={iconString}
                                 size={24}
                                 color={theme.colors.blue[6]}
-                            />
+                            /> */}
                             <Text
                                 contentEditable
                                 suppressContentEditableWarning

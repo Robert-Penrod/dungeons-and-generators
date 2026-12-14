@@ -64,6 +64,7 @@ const CardGrid = ({ header, data }: Props) => {
                             title={item.name}
                             content={item.description}
                             iconString={item.iconString}
+                            uuid={item.uuid}
                         />
                     );
                 })}

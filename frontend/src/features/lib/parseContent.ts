@@ -2,6 +2,7 @@ export type ContentData = {
     name: string;
     description: string;
     iconString: string; // e.g., "FaBeer" or "GiTorch"
+    uuid: string;
 };
 
 export function parseContent(contentStrings: string[]): ContentData[] {
@@ -49,18 +50,23 @@ export function parseContent(contentStrings: string[]): ContentData[] {
             if (body) {
                 body = body.replace(
                     /(^|\n)([^:\n]+):/g,
-                    "$1<strong>$2:</strong>"
+                    "$1<strong>$2:</strong>",
                 );
             }
 
             const description = body
                 ? body
-                      .split(/\n/)
-                      .map((line) => `<p>${line}</p>`)
-                      .join("")
+                    .split(/\n/)
+                    .map((line) => `<p>${line}</p>`)
+                    .join("")
                 : "";
 
-            results.push({ name, description, iconString });
+            results.push({
+                name,
+                description,
+                iconString,
+                uuid: crypto.randomUUID(),
+            });
         }
 
         // Fallback: no "Name:" block found
@@ -92,21 +98,22 @@ export function parseContent(contentStrings: string[]): ContentData[] {
             if (body) {
                 body = body.replace(
                     /(^|\n)([A-Za-z][\w ]*?):/g,
-                    "$1<strong>$2:</strong>"
+                    "$1<strong>$2:</strong>",
                 );
             }
 
             const description = body
                 ? body
-                      .split(/\n/)
-                      .map((line) => `<p>${line}</p>`)
-                      .join("")
+                    .split(/\n/)
+                    .map((line) => `<p>${line}</p>`)
+                    .join("")
                 : "";
 
             results.push({
                 name: "", // No name available
                 description,
                 iconString,
+                uuid: crypto.randomUUID(),
             });
         }
     }
